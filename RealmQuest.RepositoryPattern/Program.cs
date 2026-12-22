@@ -1,11 +1,26 @@
 using Microsoft.Data.Sqlite;
 
-// Del 1 - Opret IPlayerRepository.cs og SqlitePlayerRepository.cs i Repositories/.
-// Flyt Player-CRUD og GetPlayerWithCharacters til SqlitePlayerRepository.
-// Del 2 - Opret IInventoryRepository.cs og SqliteInventoryRepository.cs i Repositories/.
-// Flyt GetInventory og SellItem til SqliteInventoryRepository.
-// Del 3 - Opret begge SQLite-implementeringer her, og kald dem via interfacene.
-// Del 4 - Sammenlign konsoloutput og databaseændringer før og efter flytningen.
+// Del 1 - Player-CRUD og relationel mapping.
+// Opret IPlayerRepository.cs og SqlitePlayerRepository.cs i Repositories/.
+// Flyt først GetPlayerById og spillerens mapping. Kontrollér et kendt og et ukendt ID.
+// Flyt derefter de øvrige CRUD-metoder og GetPlayerWithCharacters.
+
+// Del 2 - Inventory og salg.
+// Opret IInventoryRepository.cs og SqliteInventoryRepository.cs i Repositories/.
+// Flyt GetInventory, SellItem og kontrolopslaget GetGold til SqliteInventoryRepository.
+// De to UPDATE-kommandoer i SellItem skal dele forbindelse og transaktion.
+// Kald først Commit, når begge opdateringer er lykkedes.
+
+// Del 3 - Saml afhængighederne ved opstart.
+// Opret begge SQLite-implementeringer her, og kald dem via interfacene.
+// Valgfrit: Flyt omdøbning til Services/PlayerService.cs, og giv servicen
+// et IPlayerRepository gennem constructoren.
+
+// Del 4 - Sammenlign før og efter.
+// Brug to friske kopier af den udleverede RealmQuest.db: én til førtesten og én til eftertesten.
+// Genbrug ikke førtestens databasefil til eftertesten. Salget ændrer Quantity og Gold.
+// Kør de samme scenarier på begge kopier, sammenlign konsoloutputtet,
+// og kontrollér de databasefiler, som programmet faktisk brugte, i DB Browser.
 
 // Opgave 1 - Sammenlign en spiller med karakterer, en uden og et ukendt ID.
 PrintPlayer(GetPlayerWithCharacters(1));
