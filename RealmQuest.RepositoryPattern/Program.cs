@@ -1,7 +1,9 @@
 using Microsoft.Data.Sqlite;
 
-// Del 1 - Flyt Player-CRUD og GetPlayerWithCharacters til et spiller-repository.
-// Del 2 - Flyt GetInventory og SellItem til et inventory-repository.
+// Del 1 - Opret IPlayerRepository.cs og SqlitePlayerRepository.cs i Repositories/.
+// Flyt Player-CRUD og GetPlayerWithCharacters til SqlitePlayerRepository.
+// Del 2 - Opret IInventoryRepository.cs og SqliteInventoryRepository.cs i Repositories/.
+// Flyt GetInventory og SellItem til SqliteInventoryRepository.
 // Del 3 - Opret begge SQLite-implementeringer her, og kald dem via interfacene.
 // Del 4 - Sammenlign konsoloutput og databaseændringer før og efter flytningen.
 
