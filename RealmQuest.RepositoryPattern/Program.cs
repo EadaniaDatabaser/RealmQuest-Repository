@@ -1,5 +1,11 @@
 using Microsoft.Data.Sqlite;
 
+// Implementér IPlayerRepository og IInventoryRepository med RealmQuestContext.
+// Brug en kortlivet context pr. operation. Hent relationer med Include og
+// gem ændringer på indlæste objekter med SaveChanges().
+// Start med GetPlayerById, og fortsæt med karakteropslaget og resten af CRUD.
+// Ved salg skal Quantity og Gold gemmes sammen. Behold grænsen på to eksemplarer.
+// Skift begge repositories ved opstart. Kør scenarierne på hver sin friske databasekopi.
 string connectionString = GetConnectionString();
 IPlayerRepository players = new SqlitePlayerRepository(connectionString);
 IInventoryRepository inventoryRepository = new SqliteInventoryRepository(connectionString);
@@ -43,14 +49,18 @@ newPlayer.PlayerID = players.CreatePlayer(newPlayer);
 Console.WriteLine($"Oprettet PlayerID: {newPlayer.PlayerID}");
 Console.WriteLine($"Spillere i listen: {players.GetAllPlayers().Count}");
 
-Player? savedPlayer = players.GetPlayerById(newPlayer.PlayerID);
+Player? savedPlayer = players.GetPlayerById(1);
 if (savedPlayer is not null)
 {
-    savedPlayer.Username = $"updated_{newPlayer.PlayerID}";
+    string originalUsername = savedPlayer.Username;
+    savedPlayer.Username = newPlayer.Username + "_renamed";
     Console.WriteLine($"Brugernavn i objektet: {savedPlayer.Username}");
     Console.WriteLine($"Brugernavn før UPDATE: {players.GetPlayerById(savedPlayer.PlayerID)?.Username}");
     Console.WriteLine($"Player opdateret: {players.UpdatePlayer(savedPlayer)}");
     Console.WriteLine($"Brugernavn efter UPDATE: {players.GetPlayerById(savedPlayer.PlayerID)?.Username}");
+
+    savedPlayer.Username = originalUsername;
+    players.UpdatePlayer(savedPlayer);
 }
 
 Console.WriteLine($"Player slettet: {players.DeletePlayer(newPlayer.PlayerID)}");

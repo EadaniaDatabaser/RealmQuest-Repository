@@ -1,5 +1,8 @@
+using System.ComponentModel.DataAnnotations;
+
 public class ItemType
 {
+    [Key]
     public long ItemID { get; set; }
     public string Name { get; set; } = "";
     public string Description { get; set; } = "";

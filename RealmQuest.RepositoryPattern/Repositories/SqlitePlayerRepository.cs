@@ -62,7 +62,7 @@ public class SqlitePlayerRepository : IPlayerRepository
 
         using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT CharacterID, Name, Level
+            SELECT CharacterID, Name, Level, PlayerID, Gold
             FROM Character
             WHERE PlayerID = @playerId
             ORDER BY CharacterID;
@@ -76,7 +76,9 @@ public class SqlitePlayerRepository : IPlayerRepository
             {
                 CharacterID = reader.GetInt64(0),
                 Name = reader.GetString(1),
-                Level = reader.GetInt32(2)
+                Level = reader.GetInt32(2),
+                PlayerID = reader.GetInt64(3),
+                Gold = reader.GetInt64(4)
             });
         }
 
