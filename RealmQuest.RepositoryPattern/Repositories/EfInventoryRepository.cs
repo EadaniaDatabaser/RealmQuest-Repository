@@ -19,7 +19,6 @@ public class EfInventoryRepository : IInventoryRepository
     public bool SellItem(long characterId, long itemId)
     {
         using var context = new RealmQuestContext();
-        using var transaction = context.Database.BeginTransaction();
 
         CharacterItem? entry = context.CharacterItem
             .Include(entry => entry.Item)
@@ -38,9 +37,8 @@ public class EfInventoryRepository : IInventoryRepository
         entry.Quantity--;
         character.Gold += entry.Item.SellPrice;
 
-        // Gem begge ændringer samlet. Transaktionen dækker også opslagene før salget.
+        // EF Core gemmer begge ændringer i samme transaktion.
         context.SaveChanges();
-        transaction.Commit();
         return true;
     }
 
