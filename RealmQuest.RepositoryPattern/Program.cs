@@ -1,14 +1,14 @@
 using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 
-// Implementér IPlayerRepository og IInventoryRepository med RealmQuestContext.
-// Brug en kortlivet context pr. operation. Hent relationer med Include og
-// gem ændringer på indlæste objekter med SaveChanges().
-// Start med GetPlayerById, og fortsæt med karakteropslaget og resten af CRUD.
-// Ved salg skal Quantity og Gold gemmes sammen. Behold grænsen på to eksemplarer.
-// Skift begge repositories ved opstart. Kør scenarierne på hver sin friske databasekopi.
-string connectionString = GetConnectionString();
-IPlayerRepository players = new SqlitePlayerRepository(connectionString);
-IInventoryRepository inventoryRepository = new SqliteInventoryRepository(connectionString);
+IPlayerRepository players = new EfPlayerRepository();
+IInventoryRepository inventoryRepository = new EfInventoryRepository();
+
+// Skift begge linjer ovenfor ud med dem her for at køre med ADO.NET på en frisk kopi.
+// string path = Path.Combine(AppContext.BaseDirectory, "RealmQuest.db");
+// string connectionString = $"Data Source={path};Mode=ReadWrite;Foreign Keys=True";
+// IPlayerRepository players = new SqlitePlayerRepository(connectionString);
+// IInventoryRepository inventoryRepository = new SqliteInventoryRepository(connectionString);
 
 // Opgave 1 - Sammenlign en spiller med karakterer, en uden og et ukendt ID.
 PrintPlayer(players.GetPlayerWithCharacters(1));
@@ -91,6 +91,10 @@ static void TrySellItem(IInventoryRepository inventory, long characterId, long i
         bool sold = inventory.SellItem(characterId, itemId);
         Console.WriteLine($"Salg af ItemID {itemId}: {sold}");
     }
+    catch (DbUpdateException ex)
+    {
+        Console.WriteLine($"Salg af ItemID {itemId} fejlede: {ex.InnerException?.Message ?? ex.Message}");
+    }
     catch (SqliteException ex)
     {
         Console.WriteLine($"Salg af ItemID {itemId} fejlede: {ex.Message}");
@@ -111,18 +115,4 @@ static int GetQuantity(IInventoryRepository inventory, long characterId, long it
     }
 
     return 0;
-}
-
-static string GetConnectionString()
-{
-    string databasePath = Path.Combine(AppContext.BaseDirectory, "RealmQuest.db");
-
-    var builder = new SqliteConnectionStringBuilder
-    {
-        DataSource = databasePath,
-        Mode = SqliteOpenMode.ReadWrite,
-        ForeignKeys = true
-    };
-
-    return builder.ToString();
 }
